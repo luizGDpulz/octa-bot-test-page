@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Octa ChatBot</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f2f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .info {
+            text-align: center;
+            color: #555;
+        }
+
+        .info h1 {
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .info p {
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="info">
+        <h1>Octa ChatBot</h1>
+        <p>Aguardando o widget carregar...</p>
+    </div>
+
+    <script>
+        (function (o, c) {
+            o.octadesk = o.octadesk || {};
+            o.octadesk.chatOptions = {
+                subDomain: 'secullum',
+                showButton: true,
+                openOnMessage: true,
+                showFooterPoweredBy: true,
+                hide: false
+            };
+            var bd = c.getElementsByTagName('body')[0];
+            var sc = c.createElement('script');
+            sc.async = true;
+            sc.src = 'https://cdn.octadesk.com/embed.js';
+            sc.onerror = function () {
+                document.querySelector('.info p').textContent =
+                    'Erro ao carregar o widget. Verifique a conexão ou o subDomain.';
+            };
+            bd.appendChild(sc);
+        })(window, document);
+    </script>
+
+</body>
+
+</html>
